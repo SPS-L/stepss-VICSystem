@@ -12,7 +12,7 @@ The development and application of the case are described in:
 | File | Description |
 |------|-------------|
 | `pyRdat_ss.dat` | Network and operating point: buses, loads, lines, transformers and the solved voltages (`LFRESV`). Day 12_22, time step 24, no electrification |
-| `pyRdat_dyn.dat` | Dynamic models for the same operating point: synchronous machines with `ENTSOE_simp` or `ST1A` exciters and `TGOV1` or `HYGOV` governors, interconnectors, and the `WT4` wind and solar plants |
+| `pyRdat_dyn.dat` | Dynamic models for the same operating point: synchronous machines with `AC4C` exciters and `PSS2C` stabilizers or `ST1C` exciters, and `TGOV1` or `HYGOV` governors, interconnectors, and the `WT4` wind and solar plants |
 | `SOLVEROPTIONS.dat` | Solver settings (centre-of-inertia reference frame) |
 | `nothing.dst` | No disturbance, 20 s; holds commented example events |
 | `trip_SM35G1.dst` | Loss of SM35G1, a 500 MW unit at bus 35G, at t = 0.5 s; 20 s |
@@ -59,7 +59,7 @@ The slack is the NSW interconnector at bus 681. Its row in `SteadyStateData.xlsx
 - `TNSingleSim.py` runs end to end;
 - `TNLoadFlow.py` converges at all 48 half-hours of day 12_22 without electrification, and `TNDynamicData.py` then regenerates the two data files to within power-flow tolerance.
 
-The case was first built against a custom RAMSES build, and four things had to change for the current engine: the exciter `exc_ENTSOE` is the registered `ENTSOE_simp`, the governor `TGOV1D` is registered as `TGOV1` and takes `VMAX` before `VMIN`, and the hydro governor `Hydro` is `HYGOV`. The spreadsheets in `GenerateOPs/GridData/` carry the same corrections, so regenerated files keep them. The full list is in [SPS-L/stepss-test-systems#4](https://github.com/SPS-L/stepss-test-systems/issues/4).
+The case was first built against a custom RAMSES build, and four things had to change for the current engine: the exciter `exc_ENTSOE` is the registered `ENTSOE_simp`, the governor `TGOV1D` is registered as `TGOV1` and takes `VMAX` before `VMIN`, and the hydro governor `Hydro` is `HYGOV`. The spreadsheets in `GenerateOPs/GridData/` carry the same corrections, so regenerated files keep them. Later, with the move to the IEEE 421.5-2016 models, `ENTSOE_simp` became `AC4C` with a `PSS2C` stabilizer and `ST1A` became `ST1C`, in `pyRdat_dyn.dat` and in the `Exciters.xlsx` sheets alike (sheets `AC4C_PSS2C` and `ST1C`); the converted case reproduces the old one to 1e-11. The full list is in [SPS-L/stepss-test-systems#4](https://github.com/SPS-L/stepss-test-systems/issues/4).
 
 ## Documentation
 

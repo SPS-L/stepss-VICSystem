@@ -132,8 +132,8 @@ consDC = pd.read_excel('GridData/DynData.xlsx', sheet_name = 'Int_DC')
 
 # exciter models
 exc = { 
-       'st1a' : pd.read_excel('GridData/Exciters.xlsx', sheet_name = 'ST1A', index_col=0),
-       'entsoe' : pd.read_excel('GridData/Exciters.xlsx', sheet_name = 'ENTSOE', index_col=0)
+       'st1c' : pd.read_excel('GridData/Exciters.xlsx', sheet_name = 'ST1C', index_col=0),
+       'ac4c_pss2c' : pd.read_excel('GridData/Exciters.xlsx', sheet_name = 'AC4C_PSS2C', index_col=0)
        }
 
 # governors
@@ -171,8 +171,8 @@ for row in sm.index:
     gendata = gendata + sm.loc[row].to_string(header = False, index = False).replace('\n',' ') + '\n'
     
     # add exciter model
-    if sm.loc[row]['Snom']>300: gendata = gendata +'\t' + exc['entsoe'].to_string(header = True, index = False).replace('\n',' ')+'\n'
-    else: gendata = gendata +'\t'+ exc['st1a'].to_string(header = True, index = False).replace('\n',' ')+'\n'
+    if sm.loc[row]['Snom']>300: gendata = gendata +'\t' + exc['ac4c_pss2c'].to_string(header = True, index = False).replace('\n',' ')+'\n'
+    else: gendata = gendata +'\t'+ exc['st1c'].to_string(header = True, index = False).replace('\n',' ')+'\n'
     
     # add governor model
     
@@ -195,7 +195,7 @@ for row in consAC.index:
     
     # add exciter model
     gendata = gendata +'\t EXC CONSTANT\n'
-    # gendata = gendata +'\t'+ exc['st1a'].to_string(header = True, index = False).replace('\n',' ')+'\n'
+    # gendata = gendata +'\t'+ exc['st1c'].to_string(header = True, index = False).replace('\n',' ')+'\n'
     # add governor model
     gendata = gendata +'\t'+ tor['intgov'].to_string(header = True, index = False).replace('\n',' ')+';\n\n'
 
